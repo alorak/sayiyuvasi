@@ -155,7 +155,8 @@
   @keyframes pop{0%{transform:scale(.85);opacity:0;}100%{transform:scale(1);opacity:1;}}
 
   /* win modal */
-  .win-backdrop{position:fixed;inset:0;background:#3a2c1f55;display:flex;align-items:flex-start;justify-content:center;z-index:60;padding:max(14vh, 18px + var(--safe-t)) 18px 18px;}
+  /* the card sits over the (now locked) choices so the finished nest stays visible */
+  .win-backdrop{position:fixed;inset:0;background:#3a2c1f33;display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:18px calc(18px + var(--safe-r)) max(5vh, 18px + var(--safe-b)) calc(18px + var(--safe-l));}
   .win-backdrop[hidden]{display:none;}
   .win-card{
     background:var(--leaf);color:#fff;border-radius:calc(var(--s) * 1.75);padding:calc(var(--s) * 1.5) calc(var(--s) * 1.9) calc(var(--s) * 1.75);
@@ -210,7 +211,8 @@
     .topbar{min-height:44px;}
     .play{flex-direction:row;justify-content:center;align-items:center;gap:calc(var(--s) * 2);}
     .answer{width:auto;}
-    .win-backdrop{align-items:center;padding:12px;}
+    .win-backdrop{align-items:center;justify-content:flex-end;padding:12px calc(max(12px, (100vw - var(--s) * 44 - 60px) / 2) + var(--safe-r)) 12px 12px;}
+    .win-card{width:calc(var(--s) * 22.5);}
     .modal{max-width:640px;}
     .settings-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;}
     .settings-grid .setting{margin-top:12px;}
