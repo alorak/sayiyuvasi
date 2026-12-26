@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>cihaz önizleme</title>
+<style>body{margin:0;background:#333;font:14px sans-serif;color:#fff}#lbl{padding:4px 8px}#wrap{transform-origin:0 0;margin:0 8px}iframe{border:0;background:#fff;display:block}</style></head>
+<body><div id="lbl"></div><div id="wrap"><iframe id="f"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search);var w=+q.get('w')||390,h=+q.get('h')||844;
+var f=document.getElementById('f');f.width=w;f.height=h;f.src=q.get('src');
+var sc=Math.min(1,(innerWidth-16)/w,(innerHeight-30)/h);
+document.getElementById('wrap').style.transform='scale('+sc+')';
+document.getElementById('lbl').textContent=w+'x'+h+' (ölçek '+sc.toFixed(2)+')';
+</script></body></html>
