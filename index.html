@@ -35,11 +35,11 @@
     --safe-l:env(safe-area-inset-left,0px);
     /* --s: one scale unit (16px on the original 540px layout). Every game size is a
        multiple of it, so the board grows on tablets and shrinks on small phones.
-       Portrait: the choice row needs 22.5s of width, the whole stack ~32.5s of height. */
-    --s:clamp(11px, min((100vw - 36px) / 22.5, (100vh - 84px) / 32.5), 30px);
+       Portrait: the choice row needs 22.5s of width, the whole stack ~33s of height plus the flexible gaps. */
+    --s:clamp(11px, min((100vw - 36px) / 22.5, (100vh - 90px - 4vh) / 33), 30px);
   }
   @supports (height:100dvh){
-    :root{ --s:clamp(11px, min((100vw - 36px) / 22.5, (100dvh - 84px) / 32.5), 30px); }
+    :root{ --s:clamp(11px, min((100vw - 36px) / 22.5, (100dvh - 90px - 4dvh) / 33), 30px); }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
